@@ -123,7 +123,8 @@ Dataset vs. paper/README:
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2025/repos/BeLl0o__GRIP_Dataset
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/BeLl0o__GRIP_Dataset.git
+cd BeLl0o__GRIP_Dataset
 docker/fetch_demo_data.sh /data/ecervera/replication_scratch/BeLl0o__GRIP_Dataset/data
 docker build --progress=plain -t osrr/bell0o__grip_dataset:demo .
 docker run --rm --name osrr_grip -v /data/ecervera/replication_scratch/BeLl0o__GRIP_Dataset/data:/data:ro \
