@@ -4,23 +4,23 @@ year: 2025
 repo: BeLl0o__GRIP_Dataset
 url: https://github.com/BeLl0o/GRIP_Dataset
 commit: 56a4520
-paper: GRIP: A General Robotic Incremental Potential Contact Simulation Dataset for Unified Deformable-Rigid Coupled Grasping
+paper: "GRIP: A General Robotic Incremental Potential Contact Simulation Dataset for Unified Deformable-Rigid Coupled Grasping"
 languages: Python, Jupyter Notebook
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/check_dataset.py, docker/patch_visualizer.py, docker/fetch_demo_data.sh
 base_image: python:3.10-slim-bookworm
-gpu_required: no
-data: downloaded demo dataset.zip from public UCLA Box share (483 MiB zip, 1.5 GB extracted: 1 rigid bottle + 1 soft cellphone .h5, 20 trajectories each)
+gpu_required: "no"
+data: "downloaded demo dataset.zip from public UCLA Box share (483 MiB zip, 1.5 GB extracted: 1 rigid bottle + 1 soft cellphone .h5, 20 trajectories each)"
 demo: nbconvert-executes view_h5.ipynb, checks both demo .h5 files against README/paper claims, renders trajectory 0 of each with the upstream Open3D viewer (patched copy) under Xvfb to MP4+PNG
 run_command: docker/fetch_demo_data.sh /path/grip_data && docker build --progress=plain -t osrr/bell0o__grip_dataset:demo . && docker run --rm --name osrr_grip -v /path/grip_data:/data:ro -v $PWD/demo_out:/out osrr/bell0o__grip_dataset:demo
 result: partial
-result_detail: notebook executed; 2/2 demo files: 20x100-frame trajectories, 40/40 grasps held through validation (1 soft grasp slips 3 cm), 0 inverted tets, deformable fingers/soft object deform, rigid object rigid; 2 MP4s (100 frames) rendered on CPU; IPC simulator not released
+result_detail: "notebook executed; 2/2 demo files: 20x100-frame trajectories, 40/40 grasps held through validation (1 soft grasp slips 3 cm), 0 inverted tets, deformable fingers/soft object deform, rigid object rigid; 2 MP4s (100 frames) rendered on CPU; IPC simulator not released"
 fixes: viewer soft-object KeyError typo "rajectories/object_points" fixed in a patched copy; Open3D GLFW window via Xvfb + Mesa llvmpipe; XDG_RUNTIME_DIR set; Box download via shared-file download URL (no login); end frame made configurable (DEMO_FRAMES)
 image_size: 2.79 GB
 build_minutes: 3
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
